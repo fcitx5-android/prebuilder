@@ -41,12 +41,10 @@ hostFcitx5Rule = do
       buildDir
       "--target"
       [ "Fcitx5Utils",
-        "comp-spell-dict"
+        "fcitx5-comp-spell-dict"
       ]
     -- ignore install errors
     Exit _ <- cmd "cmake" "--install" buildDir
-    -- install "comp-spell-dict" manually
-    copyFile' (buildDir </> "bin" </> "comp-spell-dict") $ hostPrefix </> "bin" </> "comp-spell-dict"
     pure ()
 
 --------------------------------------------------------------------------------
@@ -62,6 +60,6 @@ spellDictRule = do
   outputDir </> "en_dict.fscd" %> \out -> do
     let src = outputDir </> "en_dict.txt"
     need [src, "host-fcitx5"]
-    execute "comp-spell-dict" "--comp-dict" src out
+    execute "fcitx5-comp-spell-dict" "--comp-dict" src out
   "spell-dict" ~> do
     copyFile' (outputDir </> "en_dict.fscd") $ outputDir </> "spell-dict" </> "en_dict.fscd"
