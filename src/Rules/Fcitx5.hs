@@ -40,11 +40,12 @@ hostFcitx5Rule = do
       "--build"
       buildDir
       "--target"
-      [ "Fcitx5Utils",
-        "fcitx5-comp-spell-dict"
+      [ "fcitx5-comp-spell-dict"
       ]
     -- ignore install errors
     Exit _ <- cmd "cmake" "--install" buildDir
+    -- install "comp-spell-dict" manually
+    copyFile' (buildDir </> "bin" </> "fcitx5-comp-spell-dict") $ hostPrefix </> "bin" </> "fcitx5-comp-spell-dict"
     pure ()
 
 --------------------------------------------------------------------------------
